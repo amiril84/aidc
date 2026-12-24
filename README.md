@@ -1,6 +1,6 @@
 # AI data center in 3D
 
-A free course about AI data centers, in interactive 3D: rack, power, cooling, network, building and delivery. 41 short chapters, 279 steps and 80 questions. It runs in the browser, on one page, without a server and without tracking.
+A free course about AI data centers, in interactive 3D: rack, power, cooling, network, building and delivery. 41 short chapters, 279 steps and 80 questions. It runs in the browser, on one page. The repository itself has no analytics; the host of the site may count visits.
 
 **Open it: https://aidc.masaril.dev**
 
