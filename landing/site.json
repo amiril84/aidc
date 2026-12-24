@@ -1,0 +1,117 @@
+{
+ "first": 2,
+ "h1": "From one chip to the whole campus",
+ "chaptersTitle": "41 chapters, in the order a project meets them",
+ "insideTitle": "Read a little, then try it yourself",
+ "parts": {
+  "A": "What is in the rack, and how the servers work as one computer.",
+  "B": "From the power grid to the busbar behind the servers.",
+  "C": "From the cold plate on the chip to the chillers outside.",
+  "D": "Eight racks and more, joined by fast networks.",
+  "E": "The site, the rooms, and the two ways in for power and fibre.",
+  "F": "What must be ready before a truck may leave the factory.",
+  "G": "Many racks at once, and what happens after they arrive."
+ },
+ "scales": [
+  {
+   "name": "Chip",
+   "img": "chip",
+   "link": "explore-chip",
+   "title": "The chip.",
+   "text": "Liquid runs through a copper cold plate that sits on the GPU and takes its heat away.",
+   "open": "Open the chip in 3D",
+   "alt": "A chip taken apart: board, chip, copper cold plate and two hose connectors",
+   "w": 1252,
+   "h": 1500
+  },
+  {
+   "name": "Server",
+   "img": "server",
+   "link": "explore-server-explode",
+   "title": "The server.",
+   "text": "One flat drawer with four GPUs, two processors, cold plates and network cards.",
+   "open": "Open the server in 3D",
+   "alt": "A server taken apart in layers, from the tray to the cover",
+   "w": 1540,
+   "h": 1500
+  },
+  {
+   "name": "Rack",
+   "img": "rack",
+   "link": "explore-rack-explode",
+   "title": "The rack.",
+   "text": "18 servers and 9 switches in one cabinet. Its 72 GPUs work together as one.",
+   "open": "Open the rack in 3D",
+   "alt": "A rack taken apart: servers, switches, power shelves, frame and rear door",
+   "w": 1338,
+   "h": 1500
+  },
+  {
+   "name": "SuperPOD",
+   "img": "pod",
+   "link": "explore-pod",
+   "title": "The SuperPOD.",
+   "text": "Eight racks with their own network racks. More of these blocks make a larger system.",
+   "open": "Open the SuperPOD in 3D",
+   "alt": "A row of eight racks with network racks between them",
+   "w": 1700,
+   "h": 681
+  },
+  {
+   "name": "Hall",
+   "img": "hall",
+   "wide": 1,
+   "link": "explore-hall",
+   "title": "The hall.",
+   "text": "Racks in rows, power from one side, cold water from the other. This building is an example.",
+   "open": "Open the hall in 3D",
+   "alt": "A data hall from above, with rack rows, pipes, power rooms and chillers",
+   "w": 1700,
+   "h": 1063
+  },
+  {
+   "name": "Campus",
+   "img": "campus",
+   "wide": 1,
+   "link": "lesson-27-1",
+   "title": "The campus.",
+   "text": "Fence, gate, road, building and power lines. This site is an example.",
+   "open": "Open the campus in 3D",
+   "alt": "The whole site from above, with fence, roads, building and power lines",
+   "w": 1700,
+   "h": 1063
+  }
+ ],
+ "shots": [
+  {
+   "img": "s_xray",
+   "link": "explore-rack-xray-liquid",
+   "title": "Show one system at a time",
+   "text": "Turn on X-ray and pick power, liquid, air or network. Everything else becomes a thin outline, and the flow can play.",
+   "alt": "The rack in X-ray view with only the liquid parts visible"
+  },
+  {
+   "img": "s_film",
+   "link": "lesson-11-1",
+   "title": "Press a station, watch what it does",
+   "text": "Short animations show how power gets to a rack, what a test looks like, and what goes wrong when a step is missed.",
+   "alt": "The power path from the grid to the racks with seven stations"
+  },
+  {
+   "img": "s_traffic",
+   "link": "lesson-26-2",
+   "title": "Send data through the network",
+   "text": "Choose two servers and see which switches the data passes. Then break a switch and send it again.",
+   "alt": "A diagram of the network with one path marked between two racks"
+  }
+ ],
+ "title": "AI data center in 3D: a course from chip to campus",
+ "brand": "AI data center in 3D",
+ "desc": "Learn how an AI data center works in interactive 3D: rack, power, cooling, network, building and delivery. {chapters} short chapters, free, in the browser.",
+ "head": "<link rel=\"canonical\" href=\"https://aidc.masaril.dev/\">\n<meta property=\"og:type\" content=\"website\"><meta property=\"og:url\" content=\"https://aidc.masaril.dev/\">\n<meta property=\"og:title\" content=\"AI data center in 3D: from one chip to the whole campus\">\n<meta property=\"og:description\" content=\"A free course in interactive 3D: rack, power, cooling, network, building and delivery.\">\n<meta property=\"og:image\" content=\"https://aidc.masaril.dev/img/share.jpg\"><meta name=\"twitter:card\" content=\"summary_large_image\">",
+ "nav": "<a href=\"#chapters\">Chapters</a><a class=\"opt\" href=\"#inside\">How it works</a><a href=\"#about\">Sources</a><a class=\"opt\" href=\"https://github.com/amiril84/aidc\">GitHub</a>",
+ "lead": "A free 3D course about AI data centers. Take a rack apart, follow the power and the coolant, then walk out to the fence. It runs in your browser, with nothing to install.",
+ "chaptersText": "{steps} short steps and {quiz} questions. Start anywhere. Your browser remembers the chapters you finished.",
+ "about": "<div><h2>Where the facts come from</h2><p>The course follows public documents: the Dell PowerEdge IR9048 and XE9712 manuals, the NVIDIA DGX SuperPOD reference architecture for GB300, Vertiv cooling guides, and others. The steps have a source line. Statements that are assumed or are our own reading are marked.</p><p>The full list with links is in the course, under Menu, About and sources.</p></div>\n<div><h2>What this is not</h2><p>This is an independent learning project. It is not made, checked or sponsored by Dell, NVIDIA, Vertiv or any other company named here. Product names and trademarks belong to their owners.</p><p>Models are simplified and drawn for this course. For real work, use the current manuals and the plan of your vendor. Found a mistake? <a href=\"https://github.com/amiril84/aidc/issues\">Report it on GitHub</a>.</p></div>",
+ "foot": "Needs a browser with WebGL. Works best on a laptop or a desktop."
+}

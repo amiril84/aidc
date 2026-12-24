@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI data center in 3D: a course from chip to campus</title>
+<meta name="description" content="Learn how an AI data center works in interactive 3D: rack, power, cooling, network, building and delivery. 41 short chapters, free, in the browser.">
+<meta name="theme-color" content="#eaefed">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://aidc.masaril.dev/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://aidc.masaril.dev/">
+<meta property="og:title" content="AI data center in 3D: from one chip to the whole campus">
+<meta property="og:description" content="A free course in interactive 3D: rack, power, cooling, network, building and delivery.">
+<meta property="og:image" content="https://aidc.masaril.dev/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--floor:#eaefed;--ink:#1c2529;--soft:#48565c;--rule:#c3cdcb;--blue:#0a5a8c;--copper:#a9541f;--plate:#fff;--pad:clamp(20px,4.4vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:light}
+body{margin:0;background:var(--floor);color:var(--ink);font:17px/1.55 Archivo,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+a:focus-visible,input:focus-visible+.tick{outline:3px solid #4a9bd1;outline-offset:3px;border-radius:4px}
+h1,h2,h3,p,figure,ol{margin:0}
+h1,h2{font-stretch:118%;font-weight:640;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,50px);line-height:1.06}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px var(--pad);position:relative;z-index:3}
+.brand{font-weight:700;font-stretch:112%;color:inherit;text-decoration:none;display:flex;align-items:center;gap:11px}.brand svg{width:18px;height:30px;flex:none}
+header nav{display:flex;gap:26px}header nav a{color:var(--ink);text-decoration:none;font-weight:550}header nav a:hover{text-decoration:underline}
+
+/* the first screen: one stage, six distances */
+.hero{position:relative;height:calc(100svh - 70px);min-height:600px;max-height:980px;display:flex;flex-direction:column;overflow:hidden}
+.stage{position:absolute;inset:0 0 132px 42%}.stage img.wide{left:-6%;width:106%}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:transform .75s cubic-bezier(.3,.05,.2,1),opacity .45s;transform:scale(1)}
+.stage img.wide{-webkit-mask:radial-gradient(closest-side,#000 74%,transparent);mask:radial-gradient(closest-side,#000 74%,transparent)}
+.stage img.on{opacity:1}.stage img.near{transform:scale(.18)}.stage img.far{transform:scale(2.6)}
+.say{position:relative;z-index:2;padding:clamp(18px,5.4vh,64px) var(--pad) 0;max-width:calc(min(46vw,760px) + var(--pad))}
+h1{font-size:clamp(42px,5.5vw,88px);line-height:.98}
+.say p{margin-top:24px;max-width:24em;font-size:19px;color:var(--soft)}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:30px}
+.pri{background:var(--blue);color:#fff;text-decoration:none;font-weight:650;padding:14px 24px;border-radius:6px}.pri:hover{background:#074870}
+.go a:not(.pri){font-weight:600}
+.scale{position:relative;z-index:2;margin-top:auto;padding:0 var(--pad) 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 48px;align-items:end}
+.cap{min-height:4.7em;display:flex;align-items:flex-end}.cap p{max-width:33em;font-size:16px;color:var(--soft)}.cap b{color:var(--ink)}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+legend{padding:0;font-weight:600;font-size:15px;color:var(--soft);margin-bottom:10px}
+fieldset::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);bottom:41px;height:2px;background:var(--ink)}
+.scale label{display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;padding:10px 0;font-size:15px;font-weight:550;color:var(--soft);position:relative}
+.scale input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.tick{width:3px;height:18px;background:var(--ink);transition:background .2s,width .2s,height .2s}
+label:hover{color:var(--ink)}input:checked~.nm{color:var(--ink);font-weight:750}
+input:checked+.tick{width:14px;background:var(--copper);border-radius:3px}
+
+/* chapters */
+.chap{background:var(--plate);padding:clamp(56px,8vw,112px) var(--pad)}
+.intro{max-width:44em;margin-bottom:clamp(32px,4vw,56px)}.intro p{margin-top:16px;color:var(--soft)}
+.part{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:12px 48px;padding:26px 0 30px;border-top:1px solid var(--rule)}
+.part h3{font-size:25px;line-height:1.2;font-weight:640;font-stretch:112%;display:flex;gap:16px}.let{color:var(--copper);width:.9em;flex:none}
+.part .ph p{margin:8px 0 0 calc(.9*25px + 16px);color:var(--soft);max-width:25em}
+.part ol{list-style:none;padding:0;columns:2;column-gap:40px}
+.part li{break-inside:avoid}
+.part li a{display:flex;gap:12px;padding:6px 0;color:var(--ink);text-decoration:none;line-height:1.4}.part li a:hover span+span{text-decoration:underline;text-underline-offset:3px}
+.n{width:1.5em;flex:none;text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+a.done::after{content:"Done";margin-left:auto;font-size:13px;font-weight:650;color:#2c6e31;align-self:center}
+
+/* inside the course */
+.in{padding:clamp(56px,8vw,112px) var(--pad)}
+.in h2{max-width:15em;margin-bottom:clamp(28px,4vw,52px)}
+.in figure{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:20px 44px;align-items:end}
+.in figure+figure{margin-top:clamp(40px,6vw,80px)}
+.in figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#f1f3f3}
+.in h3{font-size:23px;line-height:1.25;font-weight:640;font-stretch:110%}.in figcaption p{margin-top:8px;color:var(--soft);max-width:26em}
+.about{background:#1f2f36;color:#dfe7e8;padding:clamp(48px,6vw,88px) var(--pad)}
+.about .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px;max-width:1180px}
+.about h2{font-size:26px;line-height:1.2;color:#fff;margin-bottom:12px}.about p{max-width:36em}.about p+p{margin-top:12px}.about a{color:#a9d4ee}
+footer{background:#1f2f36;color:#b6c4c8;padding:0 var(--pad) 40px;font-size:15px}
+
+@media(max-width:900px){
+  .hero{height:auto;max-height:none;min-height:0;overflow:hidden}
+  .say{max-width:none;padding-top:14px}h1{font-size:clamp(38px,10.6vw,64px)}.say p{margin-top:16px;font-size:18px}.go{margin-top:22px}
+  .stage{position:relative;inset:auto;height:min(82vw,420px);margin:6px 0 0}.stage img.wide{left:0;width:100%}
+  .scale{grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:36px}.cap{order:2;align-items:flex-start;min-height:6.4em}
+  .scale label{font-size:13px}fieldset{margin:0 -10px}legend{padding-left:10px}fieldset::before{bottom:38px}
+  .part{grid-template-columns:minmax(0,1fr)}.in figure{grid-template-columns:minmax(0,1fr);gap:16px}
+  .about .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){.part ol{columns:1}header nav{gap:18px;font-size:16px}.brand{line-height:1.25}header nav .opt{display:none}.part li a{padding:9px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage img{transition:opacity .2s;transform:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><svg viewBox="0 0 18 30" aria-hidden="true"><rect x=".9" y=".9" width="16.2" height="28.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 6h10M4 10h10M4 20h10M4 24h10" stroke="currentColor" stroke-width="2"/><path d="M4 15h10" stroke="#a9541f" stroke-width="3.4"/></svg>AI data center in 3D</a>
+  <nav aria-label="Main"><a href="#chapters">Chapters</a><a class="opt" href="#inside">How it works</a><a href="#about">Sources</a><a class="opt" href="https://github.com/amiril84/aidc">GitHub</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="say">
+      <h1>From one chip to the whole campus</h1>
+      <p>A free 3D course about AI data centers. Take a rack apart, follow the power and the coolant, then walk out to the fence. It runs in your browser, with nothing to install.</p>
+      <div class="go"><a class="pri" id="start" href="learn/index.html#lesson-1-1">Start chapter 1</a><a href="learn/index.html#explore-rack">Explore the rack freely</a></div>
+    </div>
+    <div class="stage"><img src="img/chip.webp" width="1252" height="1500" alt="A chip taken apart: board, chip, copper cold plate and two hose connectors" class="near" loading="lazy"><img src="img/server.webp" width="1540" height="1500" alt="A server taken apart in layers, from the tray to the cover" class="near" loading="lazy"><img src="img/rack.webp" width="1338" height="1500" alt="A rack taken apart: servers, switches, power shelves, frame and rear door" class="on" fetchpriority="high"><img src="img/pod.webp" width="1700" height="681" alt="A row of eight racks with network racks between them" class="far" loading="lazy"><img src="img/hall.webp" width="1700" height="1063" alt="A data hall from above, with rack rows, pipes, power rooms and chillers" class="wide far" loading="lazy"><img src="img/campus.webp" width="1700" height="1063" alt="The whole site from above, with fence, roads, building and power lines" class="wide far" loading="lazy"></div>
+    <div class="scale">
+      <div class="cap" aria-live="polite"><p hidden><b>The chip.</b> Liquid runs through a copper cold plate that sits on the GPU and takes its heat away. <a href="learn/index.html#explore-chip">Open the chip in 3D</a></p><p hidden><b>The server.</b> One flat drawer with four GPUs, two processors, cold plates and network cards. <a href="learn/index.html#explore-server-explode">Open the server in 3D</a></p><p><b>The rack.</b> 18 servers and 9 switches in one cabinet. Its 72 GPUs work together as one. <a href="learn/index.html#explore-rack-explode">Open the rack in 3D</a></p><p hidden><b>The SuperPOD.</b> Eight racks with their own network racks. More of these blocks make a larger system. <a href="learn/index.html#explore-pod">Open the SuperPOD in 3D</a></p><p hidden><b>The hall.</b> Racks in rows, power from one side, cold water from the other. This building is an example. <a href="learn/index.html#explore-hall">Open the hall in 3D</a></p><p hidden><b>The campus.</b> Fence, gate, road, building and power lines. This site is an example. <a href="learn/index.html#lesson-27-1">Open the campus in 3D</a></p></div>
+      <fieldset><legend>Step back, one size at a time</legend><label><input type="radio" name="scale" value="0"><span class="tick"></span><span class="nm">Chip</span></label><label><input type="radio" name="scale" value="1"><span class="tick"></span><span class="nm">Server</span></label><label><input type="radio" name="scale" value="2" checked><span class="tick"></span><span class="nm">Rack</span></label><label><input type="radio" name="scale" value="3"><span class="tick"></span><span class="nm">SuperPOD</span></label><label><input type="radio" name="scale" value="4"><span class="tick"></span><span class="nm">Hall</span></label><label><input type="radio" name="scale" value="5"><span class="tick"></span><span class="nm">Campus</span></label></fieldset>
+    </div>
+  </div>
+  <div class="chap" id="chapters">
+    <div class="intro"><h2>41 chapters, in the order a project meets them</h2><p id="prog">279 short steps and 80 questions. Start anywhere. Your browser remembers the chapters you finished.</p></div>
+<section class="part"><div class="ph"><h3><span class="let">A</span>Rack</h3><p>What is in the rack, and how the servers work as one computer.</p></div><ol start="1"><li><a href="learn/index.html#lesson-1-1" data-id="1"><span class="n">1</span><span>The big picture</span></a></li><li><a href="learn/index.html#lesson-2-1" data-id="2"><span class="n">2</span><span>The front of the rack</span></a></li><li><a href="learn/index.html#lesson-3-1" data-id="3"><span class="n">3</span><span>The back of the rack</span></a></li><li><a href="learn/index.html#lesson-4-1" data-id="4"><span class="n">4</span><span>Inside one server</span></a></li><li><a href="learn/index.html#lesson-5-1" data-id="7"><span class="n">5</span><span>Follow the data</span></a></li><li><a href="learn/index.html#lesson-6-1" data-id="26"><span class="n">6</span><span>The server as a live map</span></a></li><li><a href="learn/index.html#lesson-7-1" data-id="29"><span class="n">7</span><span>Inside an NVLink switch chip</span></a></li><li><a href="learn/index.html#lesson-8-1" data-id="31"><span class="n">8</span><span>What hangs above the rack</span></a></li><li><a href="learn/index.html#lesson-9-1" data-id="8"><span class="n">9</span><span>What a deployment PM should watch</span></a></li></ol></section>
+<section class="part"><div class="ph"><h3><span class="let">B</span>Power</h3><p>From the power grid to the busbar behind the servers.</p></div><ol start="10"><li><a href="learn/index.html#lesson-10-1" data-id="5"><span class="n">10</span><span>Follow the power</span></a></li><li><a href="learn/index.html#lesson-11-1" data-id="18"><span class="n">11</span><span>Power, from grid to rack</span></a></li></ol></section>
+<section class="part"><div class="ph"><h3><span class="let">C</span>Cooling</h3><p>From the cold plate on the chip to the chillers outside.</p></div><ol start="12"><li><a href="learn/index.html#lesson-12-1" data-id="6"><span class="n">12</span><span>Follow the coolant</span></a></li><li><a href="learn/index.html#lesson-13-1" data-id="9"><span class="n">13</span><span>Meet the CDU</span></a></li><li><a href="learn/index.html#lesson-14-1" data-id="10"><span class="n">14</span><span>The CDU and the building’s water</span></a></li><li><a href="learn/index.html#lesson-15-1" data-id="11"><span class="n">15</span><span>Install the CDU</span></a></li><li><a href="learn/index.html#lesson-16-1" data-id="12"><span class="n">16</span><span>Commission the CDU</span></a></li><li><a href="learn/index.html#lesson-17-1" data-id="19"><span class="n">17</span><span>Cooling the whole hall</span></a></li><li><a href="learn/index.html#lesson-18-1" data-id="32"><span class="n">18</span><span>Inside the in-row CDU</span></a></li><li><a href="learn/index.html#lesson-19-1" data-id="33"><span class="n">19</span><span>Install and start the in-row CDU</span></a></li></ol></section>
+<section class="part"><div class="ph"><h3><span class="let">D</span>SuperPOD</h3><p>Eight racks and more, joined by fast networks.</p></div><ol start="20"><li><a href="learn/index.html#lesson-20-1" data-id="13"><span class="n">20</span><span>From one rack to a SuperPOD</span></a></li><li><a href="learn/index.html#lesson-21-1" data-id="14"><span class="n">21</span><span>GPU to GPU, inside and between racks</span></a></li><li><a href="learn/index.html#lesson-22-1" data-id="15"><span class="n">22</span><span>Storage and management</span></a></li><li><a href="learn/index.html#lesson-23-1" data-id="16"><span class="n">23</span><span>The real room</span></a></li><li><a href="learn/index.html#lesson-24-1" data-id="27"><span class="n">24</span><span>Six ports, two jobs</span></a></li><li><a href="learn/index.html#lesson-25-1" data-id="28"><span class="n">25</span><span>The whole network, live</span></a></li><li><a href="learn/index.html#lesson-26-1" data-id="17"><span class="n">26</span><span>Traffic lab</span></a></li></ol></section>
+<section class="part"><div class="ph"><h3><span class="let">E</span>Campus and building</h3><p>The site, the rooms, and the two ways in for power and fibre.</p></div><ol start="27"><li><a href="learn/index.html#lesson-27-1" data-id="34"><span class="n">27</span><span>The campus from above</span></a></li><li><a href="learn/index.html#lesson-28-1" data-id="35"><span class="n">28</span><span>Inside the building</span></a></li><li><a href="learn/index.html#lesson-29-1" data-id="20"><span class="n">29</span><span>Walk through the data hall</span></a></li><li><a href="learn/index.html#lesson-30-1" data-id="30"><span class="n">30</span><span>What the UPS protects</span></a></li><li><a href="learn/index.html#lesson-31-1" data-id="36"><span class="n">31</span><span>From the carrier to the rack</span></a></li></ol></section>
+<section class="part"><div class="ph"><h3><span class="let">F</span>Site readiness</h3><p>What must be ready before a truck may leave the factory.</p></div><ol start="32"><li><a href="learn/index.html#lesson-32-1" data-id="37"><span class="n">32</span><span>Is the site ready? Ten checks</span></a></li><li><a href="learn/index.html#lesson-33-1" data-id="38"><span class="n">33</span><span>One rack place and its floor</span></a></li><li><a href="learn/index.html#lesson-34-1" data-id="39"><span class="n">34</span><span>The whole test, level by level</span></a></li><li><a href="learn/index.html#lesson-35-1" data-id="40"><span class="n">35</span><span>Hall by hall</span></a></li><li><a href="learn/index.html#lesson-36-1" data-id="41"><span class="n">36</span><span>Go or no-go</span></a></li></ol></section>
+<section class="part"><div class="ph"><h3><span class="let">G</span>Scale and delivery</h3><p>Many racks at once, and what happens after they arrive.</p></div><ol start="37"><li><a href="learn/index.html#lesson-37-1" data-id="21"><span class="n">37</span><span>From one rack to 500+</span></a></li><li><a href="learn/index.html#lesson-38-1" data-id="22"><span class="n">38</span><span>The journey of a rack</span></a></li><li><a href="learn/index.html#lesson-39-1" data-id="23"><span class="n">39</span><span>Software and acceptance</span></a></li><li><a href="learn/index.html#lesson-40-1" data-id="24"><span class="n">40</span><span>When something goes wrong</span></a></li><li><a href="learn/index.html#lesson-41-1" data-id="25"><span class="n">41</span><span>The full picture</span></a></li></ol></section>
+  </div>
+  <div class="in" id="inside">
+    <h2>Read a little, then try it yourself</h2>
+<figure><a href="learn/index.html#explore-rack-xray-liquid"><img src="img/s_xray.webp" width="1366" height="768" loading="lazy" alt="The rack in X-ray view with only the liquid parts visible"></a><figcaption><h3>Show one system at a time</h3><p>Turn on X-ray and pick power, liquid, air or network. Everything else becomes a thin outline, and the flow can play.</p></figcaption></figure>
+<figure><a href="learn/index.html#lesson-11-1"><img src="img/s_film.webp" width="1366" height="768" loading="lazy" alt="The power path from the grid to the racks with seven stations"></a><figcaption><h3>Press a station, watch what it does</h3><p>Short animations show how power gets to a rack, what a test looks like, and what goes wrong when a step is missed.</p></figcaption></figure>
+<figure><a href="learn/index.html#lesson-26-2"><img src="img/s_traffic.webp" width="1366" height="768" loading="lazy" alt="A diagram of the network with one path marked between two racks"></a><figcaption><h3>Send data through the network</h3><p>Choose two servers and see which switches the data passes. Then break a switch and send it again.</p></figcaption></figure>
+  </div>
+</main>
+<div class="about" id="about"><div class="cols"><div><h2>Where the facts come from</h2><p>The course follows public documents: the Dell PowerEdge IR9048 and XE9712 manuals, the NVIDIA DGX SuperPOD reference architecture for GB300, Vertiv cooling guides, and others. The steps have a source line. Statements that are assumed or are our own reading are marked.</p><p>The full list with links is in the course, under Menu, About and sources.</p></div>
+<div><h2>What this is not</h2><p>This is an independent learning project. It is not made, checked or sponsored by Dell, NVIDIA, Vertiv or any other company named here. Product names and trademarks belong to their owners.</p><p>Models are simplified and drawn for this course. For real work, use the current manuals and the plan of your vendor. Found a mistake? <a href="https://github.com/amiril84/aidc/issues">Report it on GitHub</a>.</p></div></div></div>
+<footer>Needs a browser with WebGL. Works best on a laptop or a desktop.</footer>
+<script>
+const imgs = [...document.querySelectorAll(".stage img")], caps = [...document.querySelectorAll(".cap p")];
+const setScale = (n) => { imgs.forEach((e, i) => { e.loading = "eager"; e.classList.toggle("on", i === n); e.classList.toggle("near", i < n); e.classList.toggle("far", i > n); }); caps.forEach((e, i) => (e.hidden = i !== n)); };
+document.querySelectorAll("[name=scale]").forEach((r) => { r.addEventListener("change", () => setScale(+r.value)); if (r.checked) setScale(+r.value); });
+/* the course keeps the finished chapters in this browser */
+function progress() {
+  let done = []; try { done = JSON.parse(localStorage.getItem("xe9712.done.id") || "[]"); } catch { /* no storage: the page works without it */ }
+  const all = [...document.querySelectorAll("[data-id]")]; all.forEach((a) => a.classList.toggle("done", done.includes(+a.dataset.id)));
+  const next = all.find((a) => !done.includes(+a.dataset.id)), n = all.filter((a) => done.includes(+a.dataset.id)).length, b = document.getElementById("start");
+  if (n && next) { b.href = next.href; b.textContent = "Continue with chapter " + (all.indexOf(next) + 1); }
+}
+progress(); addEventListener("pageshow", progress);
+</script>
+</body>
+</html>

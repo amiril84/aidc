@@ -1,0 +1,1 @@
+import { check } from "./src/network.js"; const r = check(); for (const t of r) console.log(t.ok ? "ok  " : "FAIL", t.name, "=", t.got); console.log(r.filter((t) => !t.ok).length + " failed of " + r.length); process.exit(r.some((t) => !t.ok) ? 1 : 0);
