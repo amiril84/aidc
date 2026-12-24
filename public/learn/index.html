@@ -131,6 +131,7 @@ body[data-board] #legend{display:none}body[data-board] #hint{display:none}body:n
 #live .t-gpu .bx{fill:#dff0d8;stroke:#5d9a4b}#live .t-cpu .bx{fill:#d6e8f5;stroke:#3f7fae}#live .t-nic .bx,#live .t-pib .bx,#live .t-ibsw .bx{fill:#eadffa;stroke:#7b3fc4}#live .t-dpu .bx{fill:#fde6c9;stroke:#cf7410}#live .t-psto .bx{fill:#fde6c9;stroke:#cf7410}#live .t-pinb .bx{fill:#d3efec;stroke:#0f8a84}#live .t-ethsw .bx{fill:#dcefe5;stroke:#2e8f5b}#live .t-oobsw .bx{fill:#e4e8ea;stroke:#5c686e}#live .t-disk .bx{fill:#dbe7f6;stroke:#2f69ad}#live .t-adm .bx{fill:#d3efec;stroke:#0f8a84}#live .t-nv .bx{fill:#cfe9c6;stroke:#3f8a2f}#live .t-out .bx{fill:#fff;stroke:#7d8b92;stroke-dasharray:7 5}#live .t-rack .bx{fill:#2b3236;stroke:#111}#live .t-rack .nt{fill:#fff}#live .t-rack .sl{fill:#5d9a4b}#live .t-xb .bx{fill:#cfe9c6;stroke:#3f8a2f;stroke-width:3}#live .t-sum .bx{fill:#d6e8f5;stroke:#0a5a8c}#live .t-blk .bx{fill:#eef4ea;stroke:#8fae84}#live .t-blk2 .bx{fill:#dfead9;stroke:#6f9a61}
 #live [data-st=on] .bx{fill:#eaf3f9;stroke:#0a5a8c}#live [data-st=gen] .bx{fill:#fdeccd;stroke:#b06a00}#live [data-st=batt] .bx{fill:#d7efd2;stroke:#2f7a2b;stroke-width:3.5}#live [data-st=off] .bx{fill:#f7dcd8;stroke:#b5392a;stroke-dasharray:6 5}#live [data-st=off] .nt,#live [data-st=off] .ns{fill:#8e2c20}#live [data-st=off].t-rack .bx,#live [data-st=warn].t-rack .bx{fill:#7c2b20}#live [data-st=warn] .bx{stroke:#b5392a;stroke-width:4}#live [data-st=hot] .bx{fill:#f6b7ab;stroke:#c8402f;stroke-width:4}#live [data-st=start] .bx{fill:#fff6df;stroke:#b06a00;stroke-dasharray:4 5}#live [data-st=none]{opacity:.22}#live [data-st=none] .bx{stroke-dasharray:3 6}#live [data-st=ask] .bx{fill:#fdf6d8;stroke:#a98a1d;stroke-dasharray:6 5}
 .tbl.t3 th:not(:first-child),.tbl.t3 td{width:31%}.tbl.t2 td{white-space:normal}
+#nogl{position:fixed;inset:0;z-index:20;background:#eef0f1;display:grid;align-content:center;justify-items:start;gap:14px;padding:max(24px,8vw);max-width:none}#nogl h1{font-size:32px;line-height:1.15;margin:0}#nogl p{margin:0;max-width:34em}#nogl a{color:var(--acc);font-weight:600}
 </style>
 </head>
 <body data-mode="start">
@@ -139,6 +140,10 @@ body[data-board] #legend{display:none}body[data-board] #hint{display:none}body:n
 <main id="ui"><div id="start"></div><nav id="nav" aria-label="Main"></nav><section id="card" class="card" aria-live="polite" hidden></section><div id="legend" hidden></div><div id="anote" hidden></div></main>
 <div id="tip" hidden></div><div id="gtip" role="tooltip" hidden></div>
 <noscript>This page needs JavaScript.</noscript>
+<div id="nogl" hidden><h1>The 3D view cannot start</h1><p>This browser has no WebGL 2, or it is switched off. Turn on hardware acceleration in the settings of the browser, or open the page in another browser or on another device.</p><p><a href="../index.html">Back to the home page</a></p></div>
+<script>/* without WebGL the course cannot run: say so */
+{ let ok = false; try { const g = document.createElement("canvas").getContext("webgl2"); ok = !!g; g?.getExtension("WEBGL_lose_context")?.loseContext(); } catch { /* not available */ } if (!ok) document.getElementById("nogl").hidden = false; }
+</script>
 <script>
 /* =====================================================================================
    ALL PAGE TEXT LIVES HERE. Edit the words between the quotes; keep the keys as they are.
